@@ -162,7 +162,7 @@ function setGrades () {
   
   //grade.percentage = (((grade.obtained / grade.possible) * 100) + grade.clickerbonus).toFixed(1);
   grade.fromPoints = (((grade.obtained / grade.possible) * 100));
-  grade.percentage = (grade.fromPoints + grade.clickerbonus).toFixed(1);
+  grade.percentage = (grade.fromPoints + grade.clickerbonus).toFixed(2);
   //grade.percentage = (((grade.obtained / grade.possible) * 100)).toFixed(1);
   grade.finaltotal = grade.possible + 100;
   
@@ -218,8 +218,10 @@ function setGrades () {
 
 function getLetterGrade (percentage) {
 
+  const roundedPercentage = Math.round(Number(percentage));
+  
   for (var i in gradeLevels) {
-    if (percentage >= gradeLevels[i].min) {
+    if (roundedPercentage >= gradeLevels[i].min) {
       return gradeLevels[i].letter;
     }
   }
